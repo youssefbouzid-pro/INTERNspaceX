@@ -1,0 +1,170 @@
+<div class="page-header">
+  <h1>Admin Panel</h1>
+  <p class="subtitle">Manage users and teams</p>
+</div>
+
+<div class="admin-stats">
+  <mat-card><h3>Users</h3><p class="stat-value">{{ dashboard()['userCount'] || 0 }}</p></mat-card>
+  <mat-card><h3>Teams</h3><p class="stat-value">{{ dashboard()['teamCount'] || 0 }}</p></mat-card>
+  <mat-card><h3>Tasks</h3><p class="stat-value">{{ dashboard()['taskCount'] || 0 }}</p></mat-card>
+</div>
+
+<mat-tab-group class="admin-tabs">
+  <mat-tab label="Users">
+    <div class="form-container form-container--wide admin-tab-content">
+      <mat-card class="form-card">
+        <form class="form-toolbar" [formGroup]="searchForm" (ngSubmit)="loadUsers()">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Search users</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput formControlName="search" placeholder="Name or email" />
+          </mat-form-field>
+          <button mat-flat-button color="primary" type="submit" class="btn-primary">Search</button>
+          <button mat-stroked-button type="button" class="btn-secondary" (click)="showUserForm = !showUserForm">
+            {{ showUserForm ? 'Cancel' : 'Add user' }}
+          </button>
+        </form>
+
+        @if (showUserForm) {
+          <form class="form form-embed" [formGroup]="userForm" (ngSubmit)="saveUser()">
+            <section class="form-section" aria-labelledby="user-form-heading">
+              <h2 id="user-form-heading" class="form-section__title">New user</h2>
+              <div class="form-grid form-grid--2">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Full name</mat-label>
+                  <mat-icon matPrefix>person</mat-icon>
+                  <input matInput formControlName="fullName" />
+                  @if (userForm.controls.fullName.touched && userForm.controls.fullName.hasError('required')) {
+                    <mat-error>Name is required</mat-error>
+                  }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Email</mat-label>
+                  <mat-icon matPrefix>email</mat-icon>
+                  <input matInput type="email" formControlName="email" />
+                  @if (userForm.controls.email.touched && userForm.controls.email.hasError('required')) {
+                    <mat-error>Email is required</mat-error>
+                  }
+                  @if (userForm.controls.email.touched && userForm.controls.email.hasError('email')) {
+                    <mat-error>Invalid email</mat-error>
+                  }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Password</mat-label>
+                  <mat-icon matPrefix>lock</mat-icon>
+                  <input matInput type="password" formControlName="password" />
+                  @if (userForm.controls.password.touched && userForm.controls.password.hasError('required')) {
+                    <mat-error>Password is required</mat-error>
+                  }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Role</mat-label>
+                  <mat-icon matPrefix>badge</mat-icon>
+                  <mat-select formControlName="role">
+                    <mat-option value="STUDENT">Student</mat-option>
+                    <mat-option value="ENGINEER">Engineer</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </section>
+            <div class="form-actions form-actions--row">
+              <button mat-flat-button color="primary" type="submit" class="btn-primary" [disabled]="userForm.invalid">
+                Save user
+              </button>
+            </div>
+          </form>
+        }
+
+        <div class="admin-table-wrap">
+          <table mat-table [dataSource]="users()" class="admin-table">
+            <ng-container matColumnDef="fullName"><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef="let u">{{ u.fullName }}</td></ng-container>
+            <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef>Email</th><td mat-cell *matCellDef="let u">{{ u.email }}</td></ng-container>
+            <ng-container matColumnDef="role"><th mat-header-cell *matHeaderCellDef>Role</th><td mat-cell *matCellDef="let u"><mat-chip>{{ u.role }}</mat-chip></td></ng-container>
+            <ng-container matColumnDef="score"><th mat-header-cell *matHeaderCellDef>Score</th><td mat-cell *matCellDef="let u">{{ u.score || 0 }}</td></ng-container>
+            <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef="let u">
+              <button mat-icon-button color="warn" type="button" (click)="deleteUser(u.id)" aria-label="Delete user"><mat-icon>delete</mat-icon></button>
+            </td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="userColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: userColumns"></tr>
+          </table>
+        </div>
+      </mat-card>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Teams">
+    <div class="form-container form-container--wide admin-tab-content">
+      <mat-card class="form-card">
+        <div class="form-actions form-actions--row" style="margin-top: 0; margin-bottom: 16px;">
+          <button mat-stroked-button type="button" class="btn-secondary" (click)="showTeamForm = !showTeamForm">
+            {{ showTeamForm ? 'Cancel' : 'Create team' }}
+          </button>
+        </div>
+
+        @if (showTeamForm) {
+          <form class="form form-embed form-embed--wide" [formGroup]="teamForm" (ngSubmit)="saveTeam()">
+            <section class="form-section" aria-labelledby="team-form-heading">
+              <h2 id="team-form-heading" class="form-section__title">New team</h2>
+              <div class="form-grid form-grid--2">
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Team name</mat-label>
+                  <mat-icon matPrefix>groups</mat-icon>
+                  <input matInput formControlName="name" />
+                  @if (teamForm.controls.name.touched && teamForm.controls.name.hasError('required')) {
+                    <mat-error>Team name is required</mat-error>
+                  }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field form-field--full-row">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput rows="3" formControlName="description"></textarea>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Team leader (student)</mat-label>
+                  <mat-select formControlName="teamLeaderId">
+                    <mat-option value="">— None —</mat-option>
+                    @for (u of students(); track u.id) {
+                      <mat-option [value]="u.id">{{ u.fullName }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field">
+                  <mat-label>Engineer supervisor</mat-label>
+                  <mat-select formControlName="engineerSupervisorId">
+                    <mat-option value="">— None —</mat-option>
+                    @for (u of engineers(); track u.id) {
+                      <mat-option [value]="u.id">{{ u.fullName }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="form-field form-field--full-row">
+                  <mat-label>Members</mat-label>
+                  <mat-select formControlName="memberIds" multiple>
+                    @for (u of users(); track u.id) {
+                      <mat-option [value]="u.id">{{ u.fullName }} ({{ u.role }})</mat-option>
+                    }
+                  </mat-select>
+                  <mat-hint>Leader, engineer, and members are synced to the workspace</mat-hint>
+                </mat-form-field>
+              </div>
+            </section>
+            <div class="form-actions form-actions--row">
+              <button mat-flat-button color="primary" type="submit" class="btn-primary" [disabled]="teamForm.invalid">
+                Save team
+              </button>
+            </div>
+          </form>
+        }
+
+        <mat-list>
+          @for (t of teams(); track t.id) {
+            <mat-list-item>
+              <span matListItemTitle>{{ t.name }}</span>
+              <span matListItemLine>{{ t.memberIds.length || 0 }} members · workspace {{ t.workspaceId ? '✓' : '—' }}</span>
+              <button mat-icon-button color="warn" type="button" (click)="deleteTeam(t.id)" aria-label="Delete team"><mat-icon>delete</mat-icon></button>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card>
+    </div>
+  </mat-tab>
+</mat-tab-group>

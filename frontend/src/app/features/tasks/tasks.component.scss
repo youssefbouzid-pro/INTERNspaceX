@@ -1,0 +1,58 @@
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tasks-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 960px) {
+  .tasks-layout {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+.tasks-table {
+  width: 100%;
+}
+
+.tasks-table-card {
+  overflow-x: auto;
+}
+
+.empty-hint {
+  padding: 24px;
+  text-align: center;
+}
+
+.focus-panel {
+  padding: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+.focus-timer {
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #1a3a5c;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.focus-task-label {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+td.done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}

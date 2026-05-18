@@ -1,0 +1,51 @@
+.tab-panel {
+  padding-top: 16px;
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.report-list {
+  margin-top: 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 16px;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+.chat-messages {
+  flex: 1;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chat-bubble {
+  background: #f1f5f9;
+  padding: 12px 16px;
+  border-radius: 8px;
+  max-width: 85%;
+
+  p {
+    margin: 4px 0;
+  }
+
+  small {
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 0.75rem;
+  }
+}
+
+.chat-compose {
+  align-items: flex-end;
+}

@@ -1,0 +1,37 @@
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+
+  mat-card {
+    padding: 16px 20px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .stat-value {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1a3a5c;
+  }
+}
+
+.admin-tab-content {
+  padding-top: 16px;
+}
+
+.admin-table-wrap {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+}

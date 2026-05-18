@@ -1,0 +1,51 @@
+<h1>Progress tracking</h1>
+<p class="subtitle">Productivity and weekly performance</p>
+
+@if (stats(); as s) {
+  <div class="stats-grid">
+    <mat-card>
+      <mat-card-header>
+        <mat-icon mat-card-avatar>task_alt</mat-icon>
+        <mat-card-title>Tasks completed</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="big">{{ s.completedTasks }} / {{ s.totalTasks }}</p>
+        <mat-progress-bar mode="determinate" [value]="s.completionPercentage"></mat-progress-bar>
+        <p>{{ s.completionPercentage | number:'1.0-1' }}%</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-icon mat-card-avatar>hourglass_empty</mat-icon>
+        <mat-card-title>Time invested</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="big">{{ formatMinutes(s.completedMinutes) }}</p>
+        <p>of {{ formatMinutes(s.totalEstimatedMinutes) }} estimated</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-icon mat-card-avatar>timer</mat-icon>
+        <mat-card-title>Pomodoro sessions</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="big">{{ s.pomodoroSessionsThisWeek }}</p>
+        <p>this week</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Weekly workload</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ formatMinutes(s.weeklyScheduledMinutes) }} scheduled</p>
+        <mat-progress-bar mode="determinate" [value]="capacityPercent(s)"></mat-progress-bar>
+        <p>{{ capacityPercent(s) | number:'1.0-0' }}% of {{ formatMinutes(s.weeklyCapacityMinutes) }} capacity</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

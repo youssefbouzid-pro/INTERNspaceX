@@ -1,0 +1,57 @@
+<div class="page-header">
+  <h1>Pomodoro timer</h1>
+  <p class="subtitle">25 min focus · 5 min break</p>
+</div>
+
+<div class="pomodoro-layout">
+  <div class="form-container form-container--narrow form-container--centered">
+    <mat-card class="form-card timer-card">
+      <mat-card-content>
+        <p class="phase-label">{{ phase() === 'work' ? 'Focus' : phase() === 'break' ? 'Break' : 'Ready' }}</p>
+        <p class="timer-display">{{ formatTime(secondsLeft()) }}</p>
+
+        <form class="form" (ngSubmit)="$event.preventDefault()">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Link to task (optional)</mat-label>
+            <mat-select [value]="selectedTaskId()" (selectionChange)="selectedTaskId.set($event.value)">
+              <mat-option [value]="undefined">None</mat-option>
+              @for (t of tasks(); track t.id) {
+                <mat-option [value]="t.id">{{ t.title }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <div class="form-actions form-actions--row timer-actions">
+            @if (phase() === 'idle') {
+              <button mat-flat-button color="primary" type="button" class="btn-primary" (click)="start()">
+                <mat-icon>play_arrow</mat-icon> Start
+              </button>
+            } @else {
+              <button mat-stroked-button type="button" class="btn-secondary" color="warn" (click)="stop()">Stop</button>
+              <button mat-flat-button color="primary" type="button" class="btn-primary" (click)="completeSession()">Complete</button>
+            }
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="form-card">
+    <header class="form-card__header" style="text-align: left; margin-bottom: 8px;">
+      <h2 class="form-card__title" style="font-size: 1.125rem;">Recent sessions</h2>
+    </header>
+    <mat-card-content>
+      <mat-list>
+        @for (s of history(); track s.id) {
+          <mat-list-item>
+            <mat-icon matListItemIcon>{{ s.completed ? 'check_circle' : 'timer' }}</mat-icon>
+            <span matListItemTitle>{{ s.workMinutes }}min work</span>
+            <span matListItemLine>{{ s.startedAt | date:'short' }}</span>
+          </mat-list-item>
+        } @empty {
+          <p class="form-hint">No sessions yet.</p>
+        }
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</div>

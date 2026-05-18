@@ -1,0 +1,97 @@
+<div class="page-header tasks-header">
+  <div>
+    <h1>Tasks</h1>
+    <p class="subtitle">Manage assignments with focus mode tracking</p>
+  </div>
+  <button mat-flat-button color="primary" class="btn-primary" (click)="openDialog()">
+    <mat-icon>add</mat-icon>
+    Add task
+  </button>
+</div>
+
+<div class="tasks-layout">
+  <mat-card class="form-card tasks-table-card">
+    <table mat-table [dataSource]="tasks()" class="tasks-table">
+      <ng-container matColumnDef="done">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row">
+          <mat-checkbox [checked]="row.completed" (change)="toggle(row)"></mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let row" [class.done]="row.completed">{{ row.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="deadline">
+        <th mat-header-cell *matHeaderCellDef>Deadline</th>
+        <td mat-cell *matCellDef="let row">{{ row.deadline }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="priority">
+        <th mat-header-cell *matHeaderCellDef>Priority</th>
+        <td mat-cell *matCellDef="let row">
+          <mat-chip [color]="priorityColor(row.priority)">{{ row.priority }}</mat-chip>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="duration">
+        <th mat-header-cell *matHeaderCellDef>Est.</th>
+        <td mat-cell *matCellDef="let row">{{ formatMinutes(row.estimatedMinutes) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="focus">
+        <th mat-header-cell *matHeaderCellDef>Focus</th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-stroked-button type="button" (click)="selectFocus(row)">Focus</button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-icon-button matTooltip="Edit" (click)="openDialog(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" matTooltip="Delete" (click)="delete(row)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    @if (tasks().length === 0) {
+      <p class="form-hint empty-hint">No tasks yet. Add your first task to get started.</p>
+    }
+  </mat-card>
+
+  <mat-card class="form-card focus-panel">
+    <h2 class="form-section__title">Focus mode</h2>
+    @if (!focusTaskId()) {
+      <p class="form-hint">Select a task and click Focus to start a session.</p>
+    } @else {
+      <p class="focus-task-label">Tracking time for selected task</p>
+      <p class="focus-timer">{{ focusDisplay() }}</p>
+      <p class="form-hint">Total logged: {{ formatSeconds(focusTotalSeconds()) }}</p>
+      <div class="form-actions form-actions--row">
+        @if (!focusSessionId() || focusStatus() === 'COMPLETED') {
+          <button mat-flat-button color="primary" class="btn-primary" type="button" (click)="startFocus()">
+            <mat-icon>play_arrow</mat-icon> Start
+          </button>
+        }
+        @if (focusStatus() === 'ACTIVE') {
+          <button mat-stroked-button type="button" class="btn-secondary" (click)="pauseFocus()">Pause</button>
+          <button mat-flat-button color="warn" type="button" (click)="stopFocus()">Stop</button>
+        }
+        @if (focusStatus() === 'PAUSED') {
+          <button mat-flat-button color="primary" type="button" (click)="resumeFocus()">Resume</button>
+          <button mat-stroked-button type="button" (click)="stopFocus()">Stop</button>
+        }
+      </div>
+    }
+  </mat-card>
+</div>

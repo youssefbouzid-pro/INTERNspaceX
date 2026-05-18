@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.dialog-form-content {
+  min-width: min(100vw - 48px, 520px);
+  max-width: 560px;
+  padding-top: 8px !important;
+}
+
+.dialog-form .mat-mdc-form-field {
+  width: 100%;
+}

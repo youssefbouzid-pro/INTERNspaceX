@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>{{ data.task ? 'Edit task' : 'New task' }}</h2>
+<mat-dialog-content class="dialog-form-content">
+  <form class="form dialog-form" [formGroup]="form" novalidate>
+    <section class="form-section">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" />
+        @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+          <mat-error>Title is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="3" formControlName="description"></textarea>
+      </mat-form-field>
+    </section>
+
+    <section class="form-section">
+      <h3 class="form-section__title">Schedule</h3>
+      <div class="form-grid form-grid--2">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Deadline</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="deadline" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (form.controls.deadline.touched && form.controls.deadline.hasError('required')) {
+            <mat-error>Deadline is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Duration (minutes)</mat-label>
+          <input matInput type="number" formControlName="estimatedMinutes" min="15" />
+          @if (form.controls.estimatedMinutes.touched && form.controls.estimatedMinutes.hasError('min')) {
+            <mat-error>Minimum 15 minutes</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h3 class="form-section__title">Classification</h3>
+      <div class="form-grid form-grid--2">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Priority</mat-label>
+          <mat-select formControlName="priority">
+            @for (p of priorities; track p) {
+              <mat-option [value]="p">{{ p }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="category">
+            @for (c of categories; track c) {
+              <mat-option [value]="c">{{ c }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </section>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions class="form-actions form-actions--row" align="end">
+  <button mat-button type="button" class="btn-secondary" (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" type="button" class="btn-primary" [disabled]="form.invalid" (click)="save()">
+    Save
+  </button>
+</mat-dialog-actions>

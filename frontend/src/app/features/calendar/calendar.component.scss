@@ -1,0 +1,53 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.day-card.overloaded {
+  border-left: 4px solid var(--mat-sys-error);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: rgba(25, 118, 210, 0.06);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.free {
+  color: rgba(0, 0, 0, 0.45);
+  font-style: italic;
+}
+
+.week-summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.center {
+  margin: 48px auto;
+  display: block;
+}

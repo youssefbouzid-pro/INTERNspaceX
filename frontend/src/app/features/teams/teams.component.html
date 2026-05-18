@@ -1,0 +1,54 @@
+<div class="page-header">
+  <h1>Teams</h1>
+  <p class="subtitle">Collaborate and share tasks</p>
+</div>
+
+<div class="teams-layout">
+  <div class="form-container form-container--narrow form-container--centered">
+    <mat-card class="form-card">
+      <header class="form-card__header" style="text-align: left; margin-bottom: 16px;">
+        <h2 class="form-card__title" style="font-size: 1.125rem;">Create team</h2>
+      </header>
+      <form class="form" [formGroup]="form" (ngSubmit)="create()" novalidate>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Team name</mat-label>
+          <mat-icon matPrefix>groups</mat-icon>
+          <input matInput formControlName="name" />
+          @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+            <mat-error>Team name is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Member emails</mat-label>
+          <mat-icon matPrefix>mail</mat-icon>
+          <input matInput formControlName="memberEmails" placeholder="alice@school.edu, bob@school.edu" />
+          <mat-hint>Comma-separated email addresses</mat-hint>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-flat-button color="primary" type="submit" class="btn-primary" [disabled]="form.invalid">
+            Create team
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  </div>
+
+  <mat-card class="form-card teams-list-card">
+    <header class="form-card__header" style="text-align: left; margin-bottom: 8px;">
+      <h2 class="form-card__title" style="font-size: 1.125rem;">Your teams</h2>
+    </header>
+    <mat-list>
+      @for (team of teams(); track team.id) {
+        <mat-list-item>
+          <mat-icon matListItemIcon>groups</mat-icon>
+          <span matListItemTitle>{{ team.name }}</span>
+          <span matListItemLine>{{ team.memberIds.length }} members</span>
+        </mat-list-item>
+      } @empty {
+        <p class="form-hint">No teams yet.</p>
+      }
+    </mat-list>
+  </mat-card>
+</div>

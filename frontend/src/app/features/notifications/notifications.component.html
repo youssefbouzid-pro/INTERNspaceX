@@ -1,0 +1,25 @@
+<div class="page-header">
+  <div>
+    <h1>Notifications</h1>
+    <p class="subtitle">Deadlines, reminders, and alerts</p>
+  </div>
+  <button mat-stroked-button (click)="dailyReminder()">
+    <mat-icon>alarm</mat-icon> Send daily reminder
+  </button>
+</div>
+
+<mat-list>
+  @for (n of notifications(); track n.id) {
+    <mat-list-item [class.unread]="!n.read" (click)="markRead(n)">
+      <mat-icon matListItemIcon [color]="n.type === 'OVERDUE' ? 'warn' : undefined">{{ icon(n.type) }}</mat-icon>
+      <span matListItemTitle>{{ n.title }}</span>
+      <span matListItemLine>{{ n.message }}</span>
+      <span matListItemMeta>{{ n.createdAt | date:'short' }}</span>
+      @if (!n.read) {
+        <mat-chip matListItemMeta color="accent">New</mat-chip>
+      }
+    </mat-list-item>
+  } @empty {
+    <p class="empty">No notifications.</p>
+  }
+</mat-list>

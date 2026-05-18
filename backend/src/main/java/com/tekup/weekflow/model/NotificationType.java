@@ -1,0 +1,15 @@
+package com.tekup.weekflow.model;
+
+public enum NotificationType {
+    DEADLINE_APPROACHING,
+    OVERDUE,
+    DAILY_REMINDER,
+    SCHEDULE_SUGGESTION,
+    TEAM_INVITE,
+    FILE_UPLOADED,
+    TASK_ASSIGNED,
+    TASK_COMPLETED,
+    REPORT_SUBMITTED,
+    MESSAGE_RECEIVED,
+    TEAM_LEADER_ASSIGNED
+}

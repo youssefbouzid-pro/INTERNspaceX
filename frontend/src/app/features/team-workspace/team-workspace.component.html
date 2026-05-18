@@ -1,0 +1,154 @@
+<div class="page-header">
+  <div>
+    <h1>Team Workspace</h1>
+    <p class="subtitle">{{ team()?.name || 'No team assigned' }}</p>
+    @if (workspace()) {
+      <p class="form-hint"><mat-icon inline>workspaces</mat-icon> {{ workspace()?.name }}</p>
+    }
+  </div>
+</div>
+
+@if (!team()) {
+  <mat-card class="form-card empty-state">You are not assigned to a team yet.</mat-card>
+} @else {
+  <mat-tab-group>
+    <mat-tab label="Overview">
+      <div class="form-container form-container--wide tab-panel">
+        <mat-card class="form-card">
+          <h2 class="form-section__title">Members ({{ members().length }})</h2>
+          <mat-chip-set>
+            @for (m of members(); track m.id) {
+              <mat-chip>
+                {{ m.fullName }}
+                @if (m.teamLeader) { <mat-icon>star</mat-icon> }
+              </mat-chip>
+            }
+          </mat-chip-set>
+          @if (workspace()) {
+            <p class="form-hint" style="margin-top: 1rem;">Workspace ID: {{ workspace()?.id }}</p>
+          }
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Files">
+      <div class="form-container form-container--wide tab-panel">
+        <mat-card class="form-card">
+          <form class="form-toolbar" (ngSubmit)="$event.preventDefault()">
+            <mat-form-field appearance="outline" class="form-field form-field--no-max">
+              <mat-label>File type</mat-label>
+              <mat-select [(ngModel)]="uploadType" name="uploadType">
+                <mat-option value="PROJECT">Project</mat-option>
+                <mat-option value="TASK">Task</mat-option>
+                <mat-option value="REPORT">Report</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <input type="file" #fileInput hidden (change)="onFileSelected($event)" />
+            <button mat-flat-button color="primary" type="button" class="btn-primary" (click)="fileInput.click()">
+              <mat-icon>upload</mat-icon> Upload file
+            </button>
+          </form>
+          <mat-list class="file-list">
+            @for (f of fileList(); track f.id) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>insert_drive_file</mat-icon>
+                <span matListItemTitle>{{ f.fileName }}</span>
+                <span matListItemLine>{{ f.type }} · {{ f.createdAt | date:'short' }}</span>
+                @if (canDownload()) {
+                  <button
+                    mat-icon-button
+                    matListItemMeta
+                    type="button"
+                    color="primary"
+                    (click)="downloadFile(f)"
+                    [attr.aria-label]="'Download ' + f.fileName"
+                    matTooltip="Download file">
+                    <mat-icon>download</mat-icon>
+                  </button>
+                }
+              </mat-list-item>
+            } @empty {
+              <p class="form-hint">No files uploaded yet.</p>
+            }
+          </mat-list>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Reports">
+      <div class="form-container form-container--narrow tab-panel">
+        <mat-card class="form-card">
+          <form class="form" (ngSubmit)="submitReport(); $event.preventDefault()">
+            <section class="form-section">
+              <h2 class="form-section__title">Submit report</h2>
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Title</mat-label>
+                <mat-icon matPrefix>title</mat-icon>
+                <input matInput [(ngModel)]="reportTitle" name="reportTitle" required />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Content</mat-label>
+                <mat-icon matPrefix>notes</mat-icon>
+                <textarea matInput rows="4" [(ngModel)]="reportContent" name="reportContent"></textarea>
+              </mat-form-field>
+            </section>
+            <div class="form-actions">
+              <button mat-flat-button color="primary" type="button" class="btn-primary" (click)="submitReport()" [disabled]="!reportTitle">
+                Submit report
+              </button>
+            </div>
+          </form>
+          <mat-list class="report-list">
+            @for (r of reportList(); track r.id) {
+              <mat-list-item>
+                <span matListItemTitle>{{ r.title }}</span>
+                <span matListItemLine>{{ r.createdAt | date:'short' }}</span>
+              </mat-list-item>
+            }
+          </mat-list>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Tasks">
+      <div class="form-container form-container--wide tab-panel">
+        <mat-card class="form-card">
+          <mat-list>
+            @for (t of taskList(); track t.id) {
+              <mat-list-item>
+                <span matListItemTitle>{{ t.title }}</span>
+                <span matListItemLine>Status: {{ t.status || 'TODO' }}</span>
+                <button mat-button type="button" (click)="updateTaskStatus(t, 'IN_PROGRESS')">Start</button>
+                <button mat-button type="button" (click)="updateTaskStatus(t, 'DONE')">Complete</button>
+              </mat-list-item>
+            }
+          </mat-list>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Chat">
+      <div class="form-container form-container--wide tab-panel">
+        <mat-card class="form-card chat-panel">
+          <div class="chat-messages">
+            @for (m of messages(); track m.id) {
+              <div class="chat-bubble">
+                <strong>{{ m.senderId === auth.currentUser()?.userId ? 'You' : 'Member' }}</strong>
+                <p>{{ m.content }}</p>
+                <small>{{ m.timestamp | date:'short' }}</small>
+              </div>
+            }
+          </div>
+          <form class="form-row chat-compose" (ngSubmit)="sendMessage(); $event.preventDefault()">
+            <mat-form-field appearance="outline" class="form-field form-field--grow">
+              <mat-label>Message</mat-label>
+              <mat-icon matPrefix>chat</mat-icon>
+              <input matInput [(ngModel)]="chatInput" name="chatInput" (keyup.enter)="sendMessage()" />
+            </mat-form-field>
+            <button mat-flat-button color="primary" type="submit" class="btn-primary">Send</button>
+          </form>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+}

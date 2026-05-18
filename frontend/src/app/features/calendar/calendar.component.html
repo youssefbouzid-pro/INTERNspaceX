@@ -1,0 +1,52 @@
+<div class="page-header">
+  <div>
+    <h1>Weekly calendar</h1>
+    <p class="subtitle">Monday to Sunday - auto-scheduled blocks</p>
+  </div>
+  <div class="actions">
+    <button mat-stroked-button (click)="shiftWeek(-1)"><mat-icon>chevron_left</mat-icon></button>
+    <button mat-stroked-button (click)="shiftWeek(1)"><mat-icon>chevron_right</mat-icon></button>
+    <button mat-flat-button color="primary" (click)="generate()">
+      <mat-icon>auto_fix_high</mat-icon> Generate
+    </button>
+    <button mat-stroked-button (click)="exportPdf()">
+      <mat-icon>picture_as_pdf</mat-icon> Export PDF
+    </button>
+  </div>
+</div>
+
+@if (loading()) {
+  <mat-spinner class="center"></mat-spinner>
+} @else {
+  @if (plan(); as p) {
+    <div class="week-summary">
+      <span>Week {{ p.weekStart }} - {{ p.weekEnd }}</span>
+      <span>Scheduled: {{ formatMinutes(p.totalScheduledMinutes) }}</span>
+      @if (p.unscheduledMinutes > 0) {
+        <mat-chip color="warn">Unscheduled: {{ formatMinutes(p.unscheduledMinutes) }}</mat-chip>
+      }
+    </div>
+
+    <div class="calendar-grid">
+      @for (day of p.days; track day.date) {
+        <mat-card [class]="dayClass(day)">
+          <mat-card-header>
+            <mat-card-title>{{ day.dayName }}</mat-card-title>
+            <mat-card-subtitle>{{ day.date }} - {{ formatMinutes(day.totalMinutes) }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            @for (block of day.blocks; track block.taskId + block.durationMinutes) {
+              <div class="block">
+                <strong>{{ block.taskTitle }}</strong>
+                <span>{{ formatMinutes(block.durationMinutes) }}</span>
+                <mat-chip>{{ block.priority }}</mat-chip>
+              </div>
+            } @empty {
+              <p class="free">Free day</p>
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+}

@@ -1,0 +1,85 @@
+<div class="page-header dashboard-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="subtitle">Welcome back, {{ auth.currentUser()?.fullName }}</p>
+  </div>
+  <div class="header-actions">
+    @if (auth.currentUser()?.teamLeader) {
+      <mat-chip color="primary"><mat-icon>star</mat-icon> Team Leader</mat-chip>
+    }
+    <button mat-stroked-button type="button" (click)="load()">
+      <mat-icon>refresh</mat-icon> Refresh
+    </button>
+  </div>
+</div>
+
+@if (loading()) {
+  <p class="form-hint">Loading dashboard…</p>
+} @else {
+  <div class="dashboard-stats grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <mat-card class="p-4 score-card">
+      <h3>Your Score</h3>
+      <p class="stat-number">{{ data()?.score ?? auth.currentUser()?.score ?? 0 }}</p>
+      <mat-progress-bar mode="determinate" [value]="scoreProgress()"></mat-progress-bar>
+    </mat-card>
+    <mat-card class="p-4">
+      <h3>Team & Workspace</h3>
+      <p class="text-lg">{{ data()?.team?.name || 'Not assigned' }}</p>
+      @if (data()?.workspace) {
+        <p class="form-hint">{{ data()?.workspace?.name }}</p>
+      }
+      <a mat-button routerLink="/workspace">Open workspace</a>
+    </mat-card>
+    <mat-card class="p-4">
+      <h3>Tasks</h3>
+      <p class="stat-number-sm">{{ data()?.taskStats?.['completed'] ?? 0 }} / {{ data()?.taskStats?.['total'] ?? 0 }}</p>
+      <p class="form-hint">completed</p>
+      <a mat-button routerLink="/tasks">Manage tasks</a>
+    </mat-card>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+    <mat-card class="p-4">
+      <h3 class="mb-4">Task progress</h3>
+      <canvas #taskChart height="200"></canvas>
+    </mat-card>
+    <mat-card class="p-4">
+      <h3 class="mb-4">Score over time</h3>
+      <canvas #scoreChart height="200"></canvas>
+    </mat-card>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <mat-card class="p-4">
+      <div class="card-title-row">
+        <h3>Recent tasks</h3>
+        <a mat-button routerLink="/tasks">View all</a>
+      </div>
+      <mat-list>
+        @for (t of data()?.recentTasks ?? []; track t.id) {
+          <mat-list-item>
+            <mat-icon matListItemIcon>{{ t.completed ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+            <span matListItemTitle>{{ t.title }}</span>
+            <span matListItemLine>{{ t.deadline }} · {{ t.priority }}</span>
+          </mat-list-item>
+        } @empty {
+          <mat-list-item>No tasks yet — create one from Tasks</mat-list-item>
+        }
+      </mat-list>
+    </mat-card>
+    <mat-card class="p-4">
+      <h3>Recent notifications</h3>
+      <mat-list>
+        @for (n of data()?.recentNotifications ?? []; track n.id) {
+          <mat-list-item>
+            <span matListItemTitle>{{ n.title }}</span>
+            <span matListItemLine>{{ n.message }}</span>
+          </mat-list-item>
+        } @empty {
+          <mat-list-item>No notifications</mat-list-item>
+        }
+      </mat-list>
+      <a mat-button routerLink="/leaderboard">Leaderboard</a>
+    </mat-card>
+  </div>
+}

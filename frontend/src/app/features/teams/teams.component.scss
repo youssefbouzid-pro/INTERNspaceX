@@ -1,0 +1,20 @@
+.teams-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .teams-layout {
+    grid-template-columns: minmax(280px, 400px) 1fr;
+  }
+}
+
+.teams-list-card {
+  min-height: 200px;
+}
+
+.form-card__header .form-card__title {
+  color: rgba(0, 0, 0, 0.87);
+}

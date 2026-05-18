@@ -1,0 +1,439 @@
+// INTERNspaceX — unified form design system (8 / 16 / 24 spacing)
+
+$form-field-height: 48px;
+$form-radius: 8px;
+$form-font-size: 0.9375rem;
+$form-label-size: 0.875rem;
+$form-gap: 16px;
+$form-section-gap: 24px;
+$form-container-auth: 440px;
+$form-container-narrow: 560px;
+$form-container-wide: 960px;
+
+// —— Page shells ——
+.form-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.form-page--auth {
+  position: relative;
+  overflow: hidden;
+  background-color: #0a1628;
+}
+
+.form-page__backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+.form-page__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 22, 40, 0.82);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+// —— Containers ——
+.form-container {
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.form-container--auth {
+  max-width: $form-container-auth;
+  position: relative;
+  z-index: 1;
+}
+
+.form-container--narrow {
+  max-width: $form-container-narrow;
+}
+
+.form-container--wide {
+  max-width: $form-container-wide;
+}
+
+// —— Cards ——
+.form-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: $form-radius;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.form-card--auth {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.form-card__header {
+  text-align: center;
+  margin-bottom: $form-section-gap;
+}
+
+.form-card__title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.form-card__subtitle {
+  margin: 0;
+  font-size: $form-label-size;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+.form-brand-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #93c5fd;
+  }
+}
+
+// —— Form structure ——
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $form-gap;
+  width: 100%;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: $form-gap;
+}
+
+.form-section + .form-section {
+  margin-top: 8px;
+  padding-top: $form-section-gap;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.form-card--auth .form-section + .form-section {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.form-section__title {
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.form-card--auth .form-section__title {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.form-grid {
+  display: grid;
+  gap: $form-gap;
+  width: 100%;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .form-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $form-gap;
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $form-gap;
+  width: 100%;
+}
+
+.form-row .form-field {
+  flex: 1 1 200px;
+}
+
+.form-row .form-field--grow {
+  flex: 1 1 280px;
+}
+
+// —— Fields (wrap mat-form-field) ——
+.form-field {
+  width: 100%;
+  display: block;
+  margin: 0;
+}
+
+.form-field--inline {
+  flex: 1;
+  min-width: 0;
+}
+
+// —— Checkbox row (Material) ——
+.form-checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: $form-label-size;
+}
+
+.form-checkbox-row .mat-mdc-checkbox {
+  --mdc-checkbox-selected-icon-color: #2563eb;
+}
+
+.form-card--auth .form-checkbox-row .mat-mdc-checkbox {
+  --mdc-checkbox-unselected-icon-color: rgba(255, 255, 255, 0.6);
+  --mdc-checkbox-selected-icon-color: #93c5fd;
+  --mdc-checkbox-selected-checkmark-color: #0a1628;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+// —— Messages ——
+.form-error {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: $form-label-size;
+  line-height: 1.4;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: $form-radius;
+}
+
+.form-card--auth .form-error {
+  color: #fecaca;
+  background: rgba(185, 28, 28, 0.25);
+  border-color: rgba(254, 202, 202, 0.35);
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.4;
+}
+
+// —— Actions ——
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.form-actions--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.form-actions .btn-primary,
+.form-actions .btn-secondary {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .form-actions--row .btn-primary,
+  .form-actions--row .btn-secondary {
+    width: auto;
+    min-width: 120px;
+  }
+}
+
+.btn-primary {
+  height: $form-field-height !important;
+  min-height: $form-field-height !important;
+  border-radius: $form-radius !important;
+  font-size: $form-font-size !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+
+.btn-secondary {
+  height: $form-field-height !important;
+  min-height: $form-field-height !important;
+  border-radius: $form-radius !important;
+}
+
+.form-footer {
+  margin-top: $form-section-gap;
+  text-align: center;
+  font-size: $form-label-size;
+}
+
+.form-card--auth .form-footer {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-footer a {
+  color: #3b82f6;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.form-card--auth .form-footer a {
+  color: #93c5fd;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+// —— Inline / filter forms (toolbar style) ——
+.form-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $form-gap;
+  width: 100%;
+}
+
+.form-toolbar .form-field {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+
+.form-toolbar .form-field--no-max {
+  max-width: none;
+}
+
+// Centered in-app forms (admin create, teams, etc.)
+.form-container--centered {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form-embed {
+  margin: 24px auto;
+  padding: 24px;
+  max-width: $form-container-narrow;
+  background: #f8fafc;
+  border-radius: $form-radius;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.form-embed--wide {
+  max-width: $form-container-wide;
+}
+
+@media (min-width: 640px) {
+  .form-grid .form-field--full-row {
+    grid-column: 1 / -1;
+  }
+}
+
+// Dialog forms
+.mat-mdc-dialog-container .form,
+mat-dialog-content .form {
+  display: flex;
+  flex-direction: column;
+  gap: $form-gap;
+  width: 100%;
+  min-width: min(100%, 440px);
+}
+
+// File list row actions
+.file-list-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+
+  .file-list-item__meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .file-list-item__title {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-list-item__line {
+    font-size: 0.8125rem;
+    color: rgba(0, 0, 0, 0.55);
+  }
+}
+
+// —— Angular Material overrides (global consistency) ——
+.mat-mdc-form-field.form-field {
+  --mdc-outlined-text-field-container-shape: #{$form-radius};
+  --mat-form-field-container-height: #{$form-field-height};
+  --mat-form-field-container-vertical-padding: 12px;
+  font-size: $form-font-size;
+  width: 100%;
+}
+
+.mat-mdc-form-field.form-field .mat-mdc-form-field-subscript-wrapper {
+  margin-top: 4px;
+}
+
+.mat-mdc-form-field.form-field .mat-mdc-form-field-error {
+  font-size: 0.8125rem;
+}
+
+// Auth fields on dark glass card
+.form-card--auth .mat-mdc-form-field.form-field {
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.35);
+  --mdc-outlined-text-field-hover-outline-color: rgba(255, 255, 255, 0.5);
+  --mdc-outlined-text-field-focus-outline-color: #60a5fa;
+  --mdc-outlined-text-field-label-text-color: rgba(255, 255, 255, 0.75);
+  --mdc-outlined-text-field-input-text-color: #fff;
+  --mdc-outlined-text-field-caret-color: #93c5fd;
+  --mat-form-field-focus-select-arrow-color: #93c5fd;
+}
+
+.form-card--auth .mat-mdc-form-field.form-field .mat-icon {
+  color: rgba(147, 197, 253, 0.9);
+}
+
+.form-card--auth .btn-primary.mat-mdc-button {
+  --mdc-filled-button-container-color: #1a3a5c;
+  --mdc-filled-button-label-text-color: #fff;
+}

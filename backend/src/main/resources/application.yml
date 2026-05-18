@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: weekflow-backend
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/weekflow
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+weekflow:
+  jwt:
+    secret: WeekFlowSecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong!!
+    expiration-ms: 86400000
+  scheduler:
+    max-hours-per-day: 8
+    default-weekly-capacity-hours: 40
+  upload:
+    dir: ./uploads
+
+logging:
+  level:
+    com.tekup.weekflow: DEBUG

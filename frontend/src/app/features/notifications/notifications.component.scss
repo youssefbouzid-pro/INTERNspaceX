@@ -1,0 +1,9 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.unread { background: rgba(25, 118, 210, 0.06); }
+.empty { padding: 32px; text-align: center; color: rgba(0,0,0,0.5); }

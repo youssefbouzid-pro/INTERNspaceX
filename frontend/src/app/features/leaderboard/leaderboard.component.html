@@ -1,0 +1,53 @@
+<div class="page-header">
+  <h1>Global Leaderboard</h1>
+  <p class="subtitle">Top performers across INTERNspaceX</p>
+</div>
+
+<div class="form-container form-container--wide">
+  <mat-card class="form-card filter-card">
+    <form class="form-toolbar" (ngSubmit)="load(); $event.preventDefault()">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Filter by team</mat-label>
+        <mat-select [(ngModel)]="teamFilter" name="teamFilter" (selectionChange)="load()">
+          <mat-option value="">All teams</mat-option>
+          @for (t of teamList(); track t.id) {
+            <mat-option [value]="t.id">{{ t.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </mat-card>
+
+  <mat-card class="form-card leaderboard-table-card">
+    <table mat-table [dataSource]="entries()" class="leaderboard-table">
+      <ng-container matColumnDef="rank">
+        <th mat-header-cell *matHeaderCellDef>#</th>
+        <td mat-cell *matCellDef="let row">{{ row.rank }}</td>
+      </ng-container>
+      <ng-container matColumnDef="fullName">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let row">{{ row.fullName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="score">
+        <th mat-header-cell *matHeaderCellDef>Score</th>
+        <td mat-cell *matCellDef="let row"><strong>{{ row.score }}</strong></td>
+      </ng-container>
+      <ng-container matColumnDef="teamName">
+        <th mat-header-cell *matHeaderCellDef>Team</th>
+        <td mat-cell *matCellDef="let row">{{ row.teamName || '—' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="badge">
+        <th mat-header-cell *matHeaderCellDef>Role</th>
+        <td mat-cell *matCellDef="let row">
+          @if (row.teamLeader) {
+            <mat-chip color="primary">Leader</mat-chip>
+          } @else {
+            <mat-chip>Member</mat-chip>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+  </mat-card>
+</div>
